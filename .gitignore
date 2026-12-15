@@ -1,0 +1,9 @@
+# 草稿與測試過程檔不推上 GitHub
+草稿/
+*.tmp
+*.log
+
+# 系統隱藏檔
+.DS_Store
+Thumbs.db
+desktop.ini
