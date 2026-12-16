@@ -278,79 +278,417 @@ header{min-height:52px;padding:6px 16px;gap:6px}.brand-icon{width:34px;height:34
 @media(max-width:1050px){.quick-title-wrap{margin-left:0}.assoc-layout{grid-template-columns:1fr}.assoc-stroke-pills{max-height:92px}.ribbon-pane[data-pane=strokes] .lesson-card{grid-template-columns:1fr 164px;min-width:240px}.ribbon-pane[data-pane=layout] .panel{grid-template-columns:repeat(2,minmax(140px,1fr))}}
 @media(max-width:760px){html,body{max-width:100%;overflow-x:hidden}header{padding:6px 8px}.mode-bar{padding:6px 8px}.quick-title-wrap{width:100%}.quick-title-wrap input{min-width:0}.ribbon,.ribbon-pane,.mode-bar,.main,.workspace{min-width:0;max-width:100%}.ribbon-tabs{max-width:100vw}.ribbon-tabs button{padding:6px 9px}.ribbon-pane{max-height:none;overflow:visible}.ribbon-pane .panel{min-width:0!important}.ribbon-pane[data-pane=strokes] .lesson-card{display:grid;grid-template-columns:1fr}.stroke-preview{width:100%;max-width:240px;justify-self:center}.ribbon-pane[data-pane=layout] .panel{display:grid;grid-template-columns:1fr}.v7-library{grid-template-columns:minmax(0,1fr) minmax(0,110px)}.v7-library button{grid-column:1/-1}.main{height:auto;min-height:0}.main.mobile-preview .workspace{min-height:350px}.dialog-head,.dialog-foot{padding:7px}.print-preview-nav{top:0}.batch-grid{grid-template-columns:repeat(3,1fr)}}
 @media print{body{height:auto!important;overflow:visible!important}dialog{display:none!important}.sheet-top,.sheet-meta{break-inside:avoid}.worksheet{overflow:hidden}.page-stage{padding:0!important}}
-.sheet-top h2{overflow-wrap:anywhere}.ribbon-pane .panel{min-width:0}.dialog-body .row-3 label{min-width:0}
+/* ===== V7.2 現代整潔版面系統（統一色盤、雙層頂欄、卡片分組、視覺降噪） ===== */
+:root{
+  --primary:#c65d18;--primary-hover:#a94c10;--dark:#8b3d0e;
+  --ink:#223036;--sub:#64747d;--muted:#88969e;
+  --line:#e6dfd5;--line-soft:#efe9e0;
+  --bg:#f6f3ee;--surface:#ffffff;--surface-alt:#faf8f4;--stage:#ede8e0;
+  --soft:#fff1df;--red:#c62828;--amber:#fff8ec;
+  --teal:#157075;--teal-soft:#e7f4f2;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;
+  --shadow-sm:0 1px 2px rgba(28,39,44,.04),0 2px 6px rgba(28,39,44,.03);
+  --shadow-paper:0 10px 28px rgba(32,42,46,.11),0 2px 6px rgba(32,42,46,.05);
+}
+body{background:var(--bg);color:var(--ink);font-size:13.5px;-webkit-font-smoothing:antialiased}
+
+/* 1. 統一單層頂部導覽列（整合品牌、標題、模式、快速聯想與輸出） */
+header{
+  min-height:58px;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:8px clamp(14px,2vw,24px);gap:12px;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;position:relative;z-index:8
+}
+.header-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 260px}
+.brand{display:flex;align-items:center;gap:8px;flex:none}
+.brand-icon{width:34px;height:34px;border:1px solid #ebba82;border-radius:10px;background:var(--soft);color:var(--primary);font-size:20px}
+.brand-name{font-size:17px;font-weight:820;color:var(--dark);letter-spacing:.01em}
+.brand-tag:empty{display:none}
+.v-sep{width:1px;height:22px;background:var(--line);flex:none}
+.quick-title-wrap{display:flex;align-items:center;gap:6px;margin-left:0;min-width:140px;flex:1;max-width:260px}
+.quick-title-wrap label{display:none}
+.quick-title-wrap input{
+  min-height:34px;padding:4px 9px;border-radius:var(--radius-sm);width:100%;
+  border:1px solid transparent;background:transparent;font-weight:750;font-size:14px;color:var(--ink);
+  transition:background .15s,border-color .15s
+}
+.quick-title-wrap input:hover{background:var(--surface-alt);border-color:var(--line)}
+.quick-title-wrap input:focus{background:#fff;border-color:var(--primary);box-shadow:0 0 0 3px var(--soft)}
+
+.header-center{display:flex;align-items:center;gap:8px;flex:1 1 300px;justify-content:center}
+.mode-switch{
+  display:inline-flex;background:#f2ede6;border:1px solid var(--line);border-radius:10px;
+  padding:2px;gap:2px;flex:none
+}
+.mode-switch button{
+  border:0;background:transparent;color:#55666e;padding:5px 11px;border-radius:8px;
+  font-weight:740;font-size:12.5px;min-height:30px;white-space:nowrap
+}
+.mode-switch button:hover:not(.active){color:var(--ink)}
+.mode-switch button.active{background:#fff;color:var(--primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mode-switch button[data-teach-mode="wordAssoc"].active{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.quick-assoc-wrap{
+  display:flex;align-items:center;gap:0;flex:1;min-width:190px;max-width:340px;
+  background:var(--surface-alt);border:1px solid var(--line);border-radius:10px;padding:2px 2px 2px 10px;
+  transition:border-color .15s,box-shadow .15s,background .15s
+}
+.quick-assoc-wrap:focus-within{background:#fff;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.quick-assoc-wrap input{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  min-height:30px!important;padding:3px 6px 3px 0!important;font-size:12.5px;width:100%
+}
+.quick-assoc-wrap #quickAssocGo{
+  border:0;background:transparent;color:var(--teal);min-height:28px!important;
+  padding:4px 10px!important;border-radius:8px;font-size:12px;font-weight:760;
+  white-space:nowrap;flex:none
+}
+.quick-assoc-wrap #quickAssocGo:hover{background:var(--teal-soft)}
+
+.header-actions{display:flex;align-items:center;gap:6px;flex:none}
+.icon-group{display:inline-flex;align-items:center;gap:2px;background:var(--surface-alt);border:1px solid var(--line-soft);border-radius:9px;padding:2px}
+.header-actions .icon-group button.quiet{min-height:28px;min-width:30px;padding:2px 7px;border-radius:7px;font-size:13px;color:var(--sub)}
+.header-actions .icon-group button.quiet:hover{background:#fff;color:var(--ink)}
+.header-actions button{min-height:34px;padding:6px 11px;font-size:12.5px;border-radius:9px}
+button.primary{background:var(--primary);border:1px solid var(--primary);color:#fff;box-shadow:0 1px 2px rgba(198,93,24,.18)}
+button.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+button.secondary{background:#fff;border:1px solid #dad3c9;color:#3d4e56}
+button.secondary:hover{background:var(--surface-alt);border-color:#c6bdb0;color:var(--ink)}
+button.danger{background:#fff;border:1px solid #edd0cb;color:#b23a32}
+button.danger:hover{background:#fdf3f2;border-color:#e0a8a0}
+button.small{min-height:30px;padding:4px 9px;border-radius:8px;background:#fff;border:1px solid #ddd6cc;color:#4a5c64;font-size:12px;font-weight:700}
+button.small:hover{background:var(--surface-alt);border-color:#c9bfb2;color:var(--ink)}
+button.small.is-active{background:var(--soft);border-color:#e5a96b;color:var(--dark)}
+button.studio-cta{
+  background:var(--teal);border:1px solid var(--teal);color:#fff;
+  box-shadow:0 1px 3px rgba(21,112,117,.2)
+}
+button.studio-cta:hover{background:#115d61;border-color:#115d61}
+
+/* 2. 俐落分頁列與卡片分組工具區 */
+.ribbon{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.ribbon-tabs{
+  display:flex;align-items:center;gap:4px;padding:6px clamp(14px,2vw,24px);
+  background:var(--surface);border-bottom:1px solid var(--line-soft);overflow-x:auto;scrollbar-width:none
+}
+.ribbon-tabs button{
+  border:1px solid transparent;border-bottom:1px solid transparent;background:transparent;
+  padding:6px 12px;border-radius:8px;color:var(--sub);font-weight:720;min-height:32px;font-size:13px
+}
+.ribbon-tabs button:hover:not(.active){background:var(--surface-alt);color:var(--ink)}
+.ribbon-tabs button.active{background:var(--soft);color:var(--dark);border-color:#f0cfa8;font-weight:800}
+.ribbon-tabs .tab-sep{width:1px;height:18px;background:var(--line);margin:0 4px;flex:none}
+.ribbon-tabs .ribbon-toggle{
+  margin-left:auto;color:var(--sub);background:var(--surface-alt);border:1px solid var(--line-soft);
+  font-size:12px;font-weight:720;padding:5px 11px;border-radius:999px
+}
+.ribbon-tabs .ribbon-toggle:hover{background:#f0eae0;color:var(--ink)}
+
+.ribbon-pane{
+  padding:12px clamp(14px,2vw,24px);gap:12px;max-height:min(460px,52vh);
+  overflow:auto;align-items:stretch;background:#fdfcfa
+}
+.ribbon-pane .label{margin:0 0 4px;font-size:11.5px;font-weight:740;color:#52636c}
+.ribbon-pane input[type=number],.ribbon-pane input[type=text],.ribbon-pane select,.ribbon-pane textarea{
+  min-height:34px;padding:5px 9px;border-radius:8px;font-size:12.5px;border:1px solid #dbd4ca;background:#fff
+}
+.ribbon-pane select{white-space:nowrap;text-overflow:ellipsis}
+.ribbon-pane input:focus,.ribbon-pane select:focus,.ribbon-pane textarea:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px var(--soft)
+}
+.ribbon-pane button.primary,.ribbon-pane button.secondary{min-height:34px;padding:6px 12px;font-size:12.5px;border-radius:8px}
+
+/* 通用卡片分組 */
+.ui-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0
+}
+.ui-card-head{
+  font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.03em;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:6px;border-bottom:1px solid var(--line-soft)
+}
+
+/* 常用分頁：頂部範本條 + 3 張對齊設定卡 */
+.ribbon-pane[data-pane=common]{
+  display:grid;grid-template-columns:1.35fr 1.15fr 1fr;gap:10px;align-items:stretch
+}
+.ribbon-pane[data-pane=common] .template-bar{
+  grid-column:1/-1;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:6px 10px;margin:0
+}
+.template-bar .t-label{font-size:12px;font-weight:800;color:var(--dark);margin-right:2px}
+.tpl-btn{
+  min-height:29px;padding:4px 11px;border-radius:999px;border:1px solid #e4d2bc;
+  background:var(--surface-alt);color:#5c3d1e;font-size:12px;font-weight:730
+}
+.tpl-btn:hover{background:var(--soft);border-color:#dfa15c;color:var(--dark)}
+.card-fields-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card-fields-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;align-items:center}
+.card-checks .tick{margin:0;font-size:12px;color:#3d4f58}
+.card-foot-row{display:flex;align-items:center;justify-content:flex-end;margin-top:auto;padding-top:4px}
+
+/* 聯想字詞分頁 */
+.ribbon-pane[data-pane=assoc]{display:block}
+.assoc-layout{display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);gap:12px;align-items:start}
+.assoc-left{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:10px;gap:8px}
+.assoc-stroke-pills{max-height:200px;gap:5px}
+.assoc-pill{border:1px solid var(--line);background:var(--surface-alt);border-radius:8px;min-height:30px;padding:4px 8px;font-size:12px}
+.assoc-pill.active{background:var(--teal-soft);border-color:var(--teal);color:#0f585c;box-shadow:none}
+.assoc-right{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:11px 13px;gap:9px}
+.assoc-rhyme{background:var(--amber);border:1px solid #f0dfc0;border-left:3px solid #d98e2b;border-radius:8px;padding:5px 10px;font-size:12px}
+.assoc-char-card{min-width:74px;padding:5px 6px;border-radius:10px;border-color:#dde5e3;background:var(--surface-alt)}
+.assoc-char-card.added{background:var(--teal-soft);border-color:#72b9b2}
+.assoc-char-btns button{min-height:23px;font-size:11px;white-space:nowrap;border-radius:6px}
+.word-chip{border-radius:9px;border-color:#e4d9c9;background:var(--surface-alt);padding:4px 7px 4px 10px;font-size:12.5px}
+
+/* 筆畫庫分頁 */
+.ribbon-pane[data-pane=strokes]{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:12px;align-items:stretch}
+.ribbon-pane[data-pane=strokes]>.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:10px 12px;min-width:0}
+.ribbon-pane[data-pane=strokes] .lesson-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:12px 14px;gap:12px;grid-template-columns:minmax(0,1fr) 176px;min-width:0
+}
+.stroke-gallery{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;max-height:112px;margin:7px 0}
+.stroke-choice{height:54px;border-radius:8px;border-color:var(--line);background:var(--surface-alt)}
+.stroke-choice.active{background:var(--teal-soft);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.example-box{background:var(--surface-alt);border:1px solid var(--line-soft);border-radius:10px;padding:7px 9px;margin-top:7px}
+.example-choice{width:38px;height:38px;border-radius:8px;border-color:#d8e1df;font-size:21px}
+
+/* 自訂生字詞分頁：左右雙欄卡片 */
+.ribbon-pane[data-pane=words]{display:block}
+.words-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:12px;align-items:stretch}
+.ribbon-pane[data-pane=words] textarea{min-height:82px;height:82px;resize:vertical}
+.v7-library{display:grid;grid-template-columns:1fr 125px auto;gap:6px;margin-top:2px}
+
+/* 圈選／填空題分頁：俐落左右雙欄卡片，不再拉得超高 */
+.ribbon-pane[data-pane=questions]{display:block}
+.quiz-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr);gap:12px;align-items:start}
+.quiz-type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:0}
+.quiz-type{border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--surface-alt);gap:6px}
+.quiz-type:hover{border-color:#c9bfb2;background:#fff}
+.quiz-type:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+.quiz-type strong{font-size:12px;color:var(--ink)}
+.quiz-type small{font-size:10.5px;color:var(--sub)}
+.manual-question{border-top:1px solid var(--line-soft);margin-top:6px;padding-top:4px}
+.manual-question summary{padding:4px 0;font-size:12px;color:var(--teal)}
+
+/* 頁面與字形分頁：整齊三卡並排 */
+.ribbon-pane[data-pane=layout]{display:block}
+.ribbon-pane[data-pane=layout] .panel{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:12px;align-items:stretch}
+.ribbon-pane[data-pane=layout] .layout-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.layout-tile{border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);padding:8px 6px}
+.layout-tile:has(input:checked){background:var(--teal-soft);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.column-quick{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.ribbon-pane[data-pane=layout] .advanced-panel{
+  grid-column:1/-1;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-md);padding:6px 12px
+}
+.advanced-panel summary{padding:4px 0;font-size:12.5px;color:var(--dark)}
+
+/* 檔案分頁：單排整齊按鈕卡 */
+.ribbon-pane[data-pane=file]{display:block}
+.file-grid{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:10px}
+.file-grid button{min-height:38px;justify-content:center}
+
+/* 3. 主工作區：乾淨左側欄 + 寬闊 A4 舞台 */
+.main{grid-template-columns:minmax(286px,332px) minmax(0,1fr);max-width:1800px;background:var(--bg)}
+aside{
+  background:var(--surface);border-right:1px solid var(--line);
+  padding:14px 12px 24px;display:flex;flex-direction:column
+}
+aside .section-head{margin-bottom:4px}
+aside .section-title{font-size:14px;font-weight:820;color:var(--ink)}
+#itemCount{
+  background:var(--surface-alt);border:1px solid var(--line);color:var(--sub);
+  font-size:11px;font-weight:750;padding:2px 8px;border-radius:999px
+}
+.aside-hint{font-size:11.5px;color:var(--muted);margin-bottom:8px;line-height:1.45}
+.list{gap:6px;margin-top:2px}
+.list-item{
+  padding:8px 9px;grid-template-columns:26px 32px minmax(0,1fr);gap:8px;
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;
+  transition:border-color .15s,background .15s,box-shadow .15s
+}
+.list-item:hover{border-color:#d8cfc2;background:#fdfbf8}
+.list-item.selected-list-item{
+  border-color:#e5b27a;background:#fff8ee;
+  box-shadow:inset 3px 0 0 var(--primary)
+}
+.list-item input.order{
+  width:26px;min-height:26px;padding:1px;border-radius:6px;font-size:11.5px;font-weight:750;
+  color:var(--sub);background:var(--surface-alt);border:1px solid transparent
+}
+.list-item input.order:hover,.list-item input.order:focus{background:#fff;border-color:#d6cdc0;color:var(--ink)}
+.list-glyph{width:32px;height:32px;border-radius:8px;border-color:var(--line);background:var(--surface-alt);font-size:18px}
+.list-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.list-main-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.list-main b{font-size:13px;font-weight:780;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-main-bot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.list-main small{font-size:11px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-pill{background:var(--teal-soft);color:var(--teal);border-color:#c9e5e0;font-size:10px;padding:1px 6px;flex:none}
+.list-tools{gap:2px;flex:none}
+.list-tools .icon-btn{
+  min-width:22px;height:24px;padding:0 3px;border-radius:6px;color:var(--muted);opacity:.65;font-size:11.5px
+}
+.list-item:hover .list-tools .icon-btn,.list-item.selected-list-item .list-tools .icon-btn{opacity:1}
+.list-tools .icon-btn:hover{background:#efe9e0;border-color:transparent;color:var(--ink)}
+.list-tools .icon-btn[data-item-action="delete"]:hover{background:#fdeceb;color:#b8332a}
+.list-tools .icon-btn.play-mini{opacity:1;color:var(--teal);background:var(--teal-soft);border-color:transparent;margin-right:1px}
+.list-tools .icon-btn.play-mini:hover{background:#d4ece8}
+.list-edit{margin:8px 0;background:var(--surface-alt);border:1px solid #d5e4e0;border-radius:10px;padding:10px}
+.aside-footer{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center}
+
+/* 4. 右側預覽區：浮動簡潔工具列 + 純淨紙張舞台 */
+.workspace{padding:12px clamp(14px,2vw,24px) 24px;background:var(--bg)}
+.preview-head{
+  top:-12px;margin:0 0 12px;padding:8px 12px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);
+  gap:10px
+}
+.preview-label{font-size:14.5px;font-weight:820;color:var(--ink)}
+.preview-sub{font-size:11.5px;color:var(--sub);margin-top:1px}
+.page-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg-group{
+  display:inline-flex;align-items:center;background:var(--surface-alt);
+  border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px
+}
+.seg-group button.small{border:0;background:transparent;min-height:26px;padding:3px 9px;border-radius:6px;color:var(--sub)}
+.seg-group button.small:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+.seg-group button.small.is-active{background:#fff;color:var(--dark);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pager-group{
+  display:inline-flex;align-items:center;gap:4px;background:var(--surface-alt);
+  border:1px solid var(--line);border-radius:8px;padding:2px 4px
+}
+.pager-group button.small{border:0;background:transparent;min-height:26px;min-width:26px;padding:0 6px;border-radius:6px}
+.pager-group b{font-size:12px;padding:0 4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.preview-follow{font-size:11.5px;color:var(--sub);margin:0;gap:5px}
+.preview-follow input{width:14px;height:14px}
+.page-stage{
+  background:var(--stage);border:1px solid #e1dad0;border-radius:14px;
+  padding:20px 16px 28px;min-height:460px
+}
+.page-frame{box-shadow:var(--shadow-paper);border-radius:2px}
+.site-bottom{color:var(--muted);font-size:11px;margin:12px 2px 4px}
+
+/* 響應式：平板與手機維持井然有序 */
+@media(max-width:1120px){
+  .ribbon-pane[data-pane=common]{grid-template-columns:1fr 1fr}
+  .ribbon-pane[data-pane=common] .ui-card:last-child{grid-column:1/-1}
+  .ribbon-pane[data-pane=strokes],.words-grid,.quiz-layout{grid-template-columns:1fr}
+  .ribbon-pane[data-pane=layout] .panel{grid-template-columns:1fr 1fr}
+  .file-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  header{gap:8px;padding:8px 12px}
+  .header-center{order:3;flex-basis:100%;justify-content:flex-start}
+  .quick-assoc-wrap{max-width:none}
+  .assoc-layout{grid-template-columns:1fr}
+  .assoc-stroke-pills{max-height:92px}
+}
+@media(max-width:760px){
+  .v-sep{display:none}
+  .ribbon-pane[data-pane=common],.ribbon-pane[data-pane=layout] .panel{grid-template-columns:1fr}
+  .card-fields-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .file-grid{grid-template-columns:1fr 1fr}
+  .preview-head{position:static}
+}
 </style>
 <style id="orientationRule"></style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <div aria-hidden="true" class="brand-icon">田</div>
-    <span class="brand-name">寫字好好學</span>
-    <span class="brand-tag"></span>
+  <div class="header-left">
+    <div class="brand">
+      <div aria-hidden="true" class="brand-icon">田</div>
+      <span class="brand-name">寫字好好學</span>
+      <span class="brand-tag"></span>
+    </div>
+    <span aria-hidden="true" class="v-sep"></span>
+    <div class="quick-title-wrap">
+      <label for="sheetTitleQuick">字帖標題</label>
+      <input id="sheetTitleQuick" maxlength="40" placeholder="點擊輸入練習紙標題" title="點擊修改練習紙標題" type="text" value="橫、直基本筆畫練習"/>
+    </div>
+  </div>
+  <div class="header-center" role="region" aria-label="教學模式與筆畫聯想">
+    <div class="mode-switch" role="tablist" aria-label="學習模式選擇">
+      <button class="active" data-teach-mode="strokeByStroke" role="tab" aria-selected="true">筆畫練習</button>
+      <button data-teach-mode="wordAssoc" role="tab" aria-selected="false">聯想字詞</button>
+    </div>
+    <div class="quick-assoc-wrap">
+      <input aria-label="輸入筆畫名稱聯想生字與詞語" id="quickStrokeQuery" placeholder="輸入筆畫聯想字詞（如：橫撇、鉤…）" type="text"/>
+      <button id="quickAssocGo" type="button">聯想</button>
+    </div>
   </div>
   <div class="header-actions">
-    <button class="studio-cta" id="openStudio" title="全螢幕教學動畫與平板手指描寫">🎬 教學動畫／平板練字</button>
-    <button class="quiet" id="undoTop" title="撤銷（Ctrl+Z）">↶ 撤銷</button>
-    <button class="quiet" id="redoTop" title="重做（Ctrl+Y）">↷ 重做</button>
-    <button class="primary" id="printTop">列印預覽</button>
+    <div class="icon-group" aria-label="復原與重做">
+      <button class="quiet" id="undoTop" title="撤銷（Ctrl+Z）">↶</button>
+      <button class="quiet" id="redoTop" title="重做（Ctrl+Y）">↷</button>
+    </div>
+    <button class="studio-cta" id="openStudio" title="全螢幕教學動畫與平板手指描寫">🎬 教學動畫</button>
+    <span aria-hidden="true" class="v-sep"></span>
+    <button class="secondary" id="printTop">列印預覽</button>
     <button hidden class="secondary" id="printBothBtn" title="一次列印學生練習版與教師答案版">學生+教師版</button>
     <button class="secondary" id="docxBtn">Word</button>
-    <button class="primary" id="pdfBtn">PDF</button>
+    <button class="primary" id="pdfBtn">匯出 PDF</button>
   </div>
 </header>
 
-<div class="mode-bar" role="region" aria-label="教學模式與筆畫聯想">
-  <div class="mode-switch" role="tablist" aria-label="學習模式選擇">
-    <button class="active" data-teach-mode="strokeByStroke" role="tab" aria-selected="true">筆畫練習</button>
-    <button data-teach-mode="wordAssoc" role="tab" aria-selected="false">聯想字詞</button>
-  </div>
-  <div class="quick-assoc-wrap">
-    <input aria-label="輸入筆畫名稱聯想生字與詞語" id="quickStrokeQuery" placeholder="打一個筆畫（如：橫撇、直、鉤、點…）立即出相關字詞" type="text"/>
-    <button class="secondary" id="quickAssocGo" style="min-height:38px;white-space:nowrap">🔍 聯想</button>
-  </div>
-  <div class="quick-title-wrap">
-    <label for="sheetTitleQuick">字帖標題</label>
-    <input id="sheetTitleQuick" maxlength="40" placeholder="輸入練習紙標題" type="text" value="橫、直基本筆畫練習"/>
-  </div>
-</div>
-
 <div class="ribbon" id="ribbon">
   <nav aria-label="功能列" class="ribbon-tabs">
-    <button class="active" data-tab="common">常用</button>
+    <button class="active" data-tab="common">常用設定</button>
     <button data-tab="assoc">聯想字詞</button>
     <button data-tab="strokes">筆畫庫</button>
     <button data-tab="words">自訂生字詞</button>
     <button data-tab="questions">圈選／填空題</button>
     <button data-tab="layout">頁面與字形</button>
-    <button data-tab="view">檢視</button>
-    <button data-tab="file">檔案</button><button id="toggleRibbon" class="ribbon-toggle" type="button" aria-expanded="true">收起工具列</button>
+    <span aria-hidden="true" class="tab-sep"></span>
+    <button data-tab="file">檔案</button>
+    <button id="toggleRibbon" class="ribbon-toggle" type="button" aria-expanded="true">收起工具列 ▴</button>
   </nav>
   <div id="ribbonBody">
     <div class="ribbon-pane" data-pane="common">
       <div class="template-bar">
-        <span class="t-label">⚡ 範本：</span>
-        <button class="tpl-btn" data-template="k_strokes">👶 基本筆畫雙欄</button>
-        <button class="tpl-btn" data-template="k_order">✍️ 一筆一畫生字筆順</button>
-        <button class="tpl-btn" data-template="k_words">💬 聯想詞語田字格</button>
-        <button class="tpl-btn" data-template="k_quiz">🎯 幼兒看圖圈一圈</button>
+        <span class="t-label">⚡ 快速範本</span>
+        <button class="tpl-btn" data-template="k_strokes">基本筆畫雙欄</button>
+        <button class="tpl-btn" data-template="k_order">一筆一畫生字筆順</button>
+        <button class="tpl-btn" data-template="k_words">聯想詞語田字格</button>
+        <button class="tpl-btn" data-template="k_quiz">幼兒看圖圈一圈</button>
       </div>
-      <div><label class="label" for="stage">學習階段</label><select id="stage"><option value="k" selected="">幼稚園 (K1-K3)</option><option value="p12">小一至小二</option><option value="p34">小三至小四</option><option value="p56">小五至小六</option><option value="custom">自訂</option></select></div>
-      <div><label class="label" for="grid">字格樣式</label><select id="grid"><option value="tian">田字格</option><option value="mi">米字格</option><option value="nine">九宮格</option><option value="plain">空白格</option></select></div>
-      <div><label class="label" for="size">字格大小</label><select id="size"><option value="16">16 mm</option><option value="18">18 mm</option><option value="20">20 mm</option><option value="23">23 mm</option><option value="26" selected="">26 mm</option><option value="30">30 mm</option></select></div>
-      <div><label class="label" for="traceStyle">描紅支架</label><select id="traceStyle"><option value="fade">漸淡描紅</option><option value="uniform">均勻描紅</option><option value="outline">雙鉤空心</option></select></div>
-      <div><label class="label" for="traceTone">影印深淺</label><select id="traceTone"><option value="light">淺</option><option value="medium" selected="">中（標準）</option><option value="dark">深（黑白推薦）</option></select></div>
-      <div><label class="label" for="traceCount">描紅格</label><input id="traceCount" max="12" min="0" type="number" value="3"/></div>
-      <div><label class="label" for="blankCount">空白格</label><input id="blankCount" max="12" min="0" type="number" value="2"/></div>
-      <div><label class="label" for="answerMode">版本</label><select id="answerMode"><option value="student">學生版</option><option value="teacher">教師答案版</option></select></div>
-      <div><label class="label" for="labelMode">生字旁提示</label><select id="labelMode"><option value="order">筆畫＋次序</option><option value="name">筆畫名稱</option><option value="none">不顯示</option></select></div>
-      <div class="common-checks">
-        <label class="tick"><input checked="" id="showStrokeGuide" type="checkbox"/>起筆點＋方向箭咀</label>
-        <label class="tick"><input checked="" id="showStrokeOrder" type="checkbox"/>生字一筆一畫拆解</label>
-        <label class="tick"><input checked="" id="showReward" type="checkbox"/>頁尾星星自評</label>
-        <label class="tick"><input checked="" id="highlight" type="checkbox"/>紅色突出筆畫</label>
-        <label class="tick"><input id="monochrome" type="checkbox"/>黑白列印版</label>
-        <button class="secondary" id="batchApply" style="margin-left:auto">套用格數至全部</button>
+      <div class="ui-card">
+        <div class="ui-card-head">字格與階段</div>
+        <div class="card-fields-3">
+          <div><label class="label" for="stage">學習階段</label><select id="stage"><option value="k" selected="">幼稚園 K1-K3</option><option value="p12">小一至小二</option><option value="p34">小三至小四</option><option value="p56">小五至小六</option><option value="custom">自訂</option></select></div>
+          <div><label class="label" for="grid">字格樣式</label><select id="grid"><option value="tian">田字格</option><option value="mi">米字格</option><option value="nine">九宮格</option><option value="plain">空白格</option></select></div>
+          <div><label class="label" for="size">字格大小</label><select id="size"><option value="16">16 mm</option><option value="18">18 mm</option><option value="20">20 mm</option><option value="23">23 mm</option><option value="26" selected="">26 mm</option><option value="30">30 mm</option></select></div>
+        </div>
+        <div class="card-fields-2">
+          <div><label class="label" for="traceCount">描紅格數</label><input id="traceCount" max="12" min="0" type="number" value="3"/></div>
+          <div><label class="label" for="blankCount">空白格數</label><input id="blankCount" max="12" min="0" type="number" value="2"/></div>
+        </div>
+      </div>
+      <div class="ui-card">
+        <div class="ui-card-head">描紅與版本</div>
+        <div class="card-fields-2">
+          <div><label class="label" for="traceStyle">描紅支架</label><select id="traceStyle"><option value="fade">漸淡描紅</option><option value="uniform">均勻描紅</option><option value="outline">雙鉤空心</option></select></div>
+          <div><label class="label" for="traceTone">影印深淺</label><select id="traceTone"><option value="light">淺</option><option value="medium" selected="">中（標準）</option><option value="dark">深（黑白推薦）</option></select></div>
+          <div><label class="label" for="answerMode">列印版本</label><select id="answerMode"><option value="student">學生版</option><option value="teacher">教師答案版</option></select></div>
+          <div><label class="label" for="labelMode">生字旁提示</label><select id="labelMode"><option value="order">筆畫＋次序</option><option value="name">筆畫名稱</option><option value="none">不顯示</option></select></div>
+        </div>
+      </div>
+      <div class="ui-card">
+        <div class="ui-card-head">教學輔助</div>
+        <div class="card-checks">
+          <label class="tick"><input checked="" id="showStrokeGuide" type="checkbox"/>起筆點＋箭咀</label>
+          <label class="tick"><input checked="" id="showStrokeOrder" type="checkbox"/>逐筆筆順拆解</label>
+          <label class="tick"><input checked="" id="showReward" type="checkbox"/>頁尾星星自評</label>
+          <label class="tick"><input checked="" id="highlight" type="checkbox"/>紅色突出筆畫</label>
+          <label class="tick"><input id="monochrome" type="checkbox"/>黑白列印版</label>
+        </div>
+        <div class="card-foot-row">
+          <button class="secondary" id="batchApply">套用格數至全部</button>
+        </div>
       </div>
     </div>
 
@@ -366,12 +704,13 @@ header{min-height:52px;padding:6px 16px;gap:6px}.brand-icon{width:34px;height:34
 
     <div class="ribbon-pane" data-pane="strokes" hidden="">
       <section class="panel">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <input aria-label="搜尋筆畫" id="strokeSearch" placeholder="搜尋：橫撇、直、鉤…" style="flex:1;min-width:140px" type="text"/>
-          <button class="primary" id="addStroke">生成筆畫練字</button><button class="secondary" id="openBatchStroke">多選筆畫</button>
-          <button class="secondary" id="openStrokeAnim">▶ 教學動畫</button>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <input aria-label="搜尋筆畫" id="strokeSearch" placeholder="搜尋：橫撇、直、鉤…" style="flex:1;min-width:130px" type="text"/>
+          <button class="primary" id="addStroke">＋ 加入筆畫</button>
+          <button class="secondary" id="openBatchStroke">多選筆畫</button>
+          <button class="secondary" id="openStrokeAnim">▶ 動畫</button>
         </div>
-        <div class="pills" style="margin-top:8px">
+        <div class="pills" style="margin-top:7px">
           <button class="pill-filter active" data-filter="all">全部 (27)</button>
           <button class="pill-filter" data-filter="basic">基本筆畫</button>
           <button class="pill-filter" data-filter="compound">複合筆畫</button>
@@ -390,9 +729,9 @@ header{min-height:52px;padding:6px 16px;gap:6px}.brand-icon{width:34px;height:34
           <div class="lesson-rhyme" id="lessonRhyme"></div>
           <p class="lesson-desc" id="lessonDescription"></p>
           <div class="lesson-actions">
-            <button class="secondary" id="playStroke" style="min-height:34px;padding:6px 10px;font-size:12px">▶ 重播運筆</button>
-            <button class="secondary" id="speakStrokeBtn" style="min-height:34px;padding:6px 10px;font-size:12px">🔊 唸口訣</button>
-            <label class="hint">速度 <select id="animSpeed" style="width:auto;min-height:32px;padding:4px 6px"><option value="slow">慢速</option><option selected="" value="normal">正常</option><option value="fast">快速</option></select></label>
+            <button class="secondary" id="playStroke" style="min-height:32px;padding:4px 10px;font-size:12px">▶ 重播運筆</button>
+            <button class="secondary" id="speakStrokeBtn" style="min-height:32px;padding:4px 10px;font-size:12px">🔊 唸口訣</button>
+            <label class="hint">速度 <select id="animSpeed" style="width:auto;min-height:30px;padding:3px 6px"><option value="slow">慢速</option><option selected="" value="normal">正常</option><option value="fast">快速</option></select></label>
             <a class="underlink" href="https://www.edbchinese.hk/lexlist" rel="noopener noreferrer" style="font-size:11px" target="_blank">香港字詞表 ↗</a>
           </div>
           <div class="hint" id="lessonSource" style="margin-top:4px"></div>
@@ -402,110 +741,122 @@ header{min-height:52px;padding:6px 16px;gap:6px}.brand-icon{width:34px;height:34
     </div>
 
     <div class="ribbon-pane" data-pane="words" hidden="">
-      <section class="panel">
-        <textarea aria-label="自訂生字或詞語" id="customInput" maxlength="2600" placeholder="直接輸入生字或詞語：如 朋友、冬天、太陽；每行一個詞語可選「詞語田字格」"></textarea>
-        <div class="text-status"><span id="charCount">0 字</span><span>最多 2,600 字元；超出上限時提示，不靜默截斷</span></div><div class="v7-library"><input id="wordLibrarySearch" placeholder="搜尋字詞（例如：動物、學校、家庭、小鳥）" aria-label="搜尋字詞庫"><select id="wordLibraryGroup" aria-label="字詞類別"></select><button class="secondary" id="openWordLibrary">選擇字詞庫</button></div>
-        <div class="row-3">
-          <div><label class="label" for="inputMode">加入方式</label><select id="inputMode"><option value="chars">逐字練習（單字一筆一畫）</option><option value="phrases">逐行詞句／聯想詞</option></select></div>
-          <div><label class="label" for="phraseStyle">詞句抄寫格</label><select id="phraseStyle"><option value="grid">詞語田字格（幼兒推薦）</option><option value="line">雙線橫格</option></select></div>
-          <div><label class="label" for="targetStroke">紅色標記筆畫（選填）</label><select id="targetStroke"></select></div>
+      <div class="words-grid">
+        <div class="ui-card">
+          <div class="ui-card-head"><span>輸入生字或詞語</span><span id="charCount" style="font-weight:600">0 字</span></div>
+          <textarea aria-label="自訂生字或詞語" id="customInput" maxlength="2600" placeholder="直接輸入生字或詞語：如 朋友、冬天、太陽；每行一個詞語可選「詞語田字格」"></textarea>
+          <div class="v7-library"><input id="wordLibrarySearch" placeholder="搜尋內建字詞庫（如：動物、學校、家庭…）" aria-label="搜尋字詞庫"><select id="wordLibraryGroup" aria-label="字詞類別"></select><button class="secondary" id="openWordLibrary">選擇字詞庫</button></div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
-          <label class="tick"><input checked="" id="dedupe" type="checkbox"/>略過已加入的重複項目</label>
-          <div style="display:flex;gap:8px">
-            <button class="secondary" id="previewCustomAnim">▶ 直接看動畫／描寫</button>
-            <button class="primary" id="addInput">＋ 加入字帖</button>
+        <div class="ui-card">
+          <div class="ui-card-head">加入方式與選項</div>
+          <div class="card-fields-2">
+            <div><label class="label" for="inputMode">加入方式</label><select id="inputMode"><option value="chars">逐字練習（單字一筆一畫）</option><option value="phrases">逐行詞句／聯想詞</option></select></div>
+            <div><label class="label" for="phraseStyle">詞句抄寫格</label><select id="phraseStyle"><option value="grid">詞語田字格（幼兒推薦）</option><option value="line">雙線橫格</option></select></div>
+          </div>
+          <div><label class="label" for="targetStroke">紅色標記筆畫（選填）</label><select id="targetStroke"></select></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
+            <label class="tick" style="margin:0"><input checked="" id="dedupe" type="checkbox"/>略過重複項目</label>
+            <div style="display:flex;gap:6px">
+              <button class="secondary" id="previewCustomAnim">▶ 看動畫</button>
+              <button class="primary" id="addInput">＋ 加入字帖</button>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
 
     <div class="ribbon-pane" data-pane="questions" hidden="">
-      <section class="panel" id="quizPanel">
-        <div class="row-2">
-          <div><label class="label" for="quizSource">出題素材</label><select id="quizSource"><option value="content">字帖內的筆畫及生字</option><option selected="" value="examples">目前筆畫的推薦例字</option><option value="stroke">只使用目前選擇的筆畫</option></select></div>
-          <div><label class="label" for="quizQuantity">生成題數</label><input id="quizQuantity" max="20" min="1" type="number" value="4"/></div>
+      <div class="quiz-layout" id="quizPanel">
+        <div class="ui-card">
+          <div class="ui-card-head"><span>選擇題型</span><span style="font-weight:500">幼兒園推薦「看圖圈一圈」</span></div>
+          <div class="quiz-type-grid">
+            <label class="quiz-type"><input checked="" name="quizType" type="checkbox" value="choice"/><span><strong>看圖圈一圈</strong><small>3選1圈出筆畫名</small></span></label>
+            <label class="quiz-type"><input checked="" name="quizType" type="checkbox" value="strokeName"/><span><strong>認識筆畫</strong><small>寫出圖中筆畫名</small></span></label>
+            <label class="quiz-type"><input name="quizType" type="checkbox" value="name"/><span><strong>筆畫名稱</strong><small>第幾畫叫甚麼？</small></span></label>
+            <label class="quiz-type"><input name="quizType" type="checkbox" value="order"/><span><strong>第幾畫</strong><small>指定筆畫排第幾？</small></span></label>
+            <label class="quiz-type"><input name="quizType" type="checkbox" value="total"/><span><strong>總畫數</strong><small>整個漢字共有幾畫？</small></span></label>
+            <label class="quiz-type"><input name="quizType" type="checkbox" value="count"/><span><strong>筆畫數量</strong><small>指定筆畫出現幾次？</small></span></label>
+            <label class="quiz-type"><input name="quizType" type="checkbox" value="red"/><span><strong>紅色辨認</strong><small>辨認紅筆筆畫名</small></span></label>
+          </div>
+          <details class="manual-question"><summary>＋ 自訂填空題（教師自行輸入）</summary>
+            <div class="card-fields-2" style="margin-top:6px">
+              <div><label class="label" for="manualQuestion">題目（可用 {空格} 標示位置）</label><textarea id="manualQuestion" maxlength="180" placeholder="例如：「友」字第幾畫是橫撇？第（{空格}）畫。" rows="2" style="min-height:52px"></textarea></div>
+              <div style="display:flex;flex-direction:column;justify-content:space-between;gap:6px"><div><label class="label" for="manualAnswer">教師答案</label><input id="manualAnswer" maxlength="50" placeholder="例如：3"/></div><button class="secondary" id="addManualQuiz">加入自訂題目</button></div>
+            </div>
+          </details>
         </div>
-        <div class="label">選擇題型（幼兒園推薦「看圖圈一圈」）</div>
-        <div class="quiz-type-grid">
-          <label class="quiz-type"><input checked="" name="quizType" type="checkbox" value="choice"/><span><strong>🎯 看圖圈一圈</strong><small>3選1圈出筆畫名</small></span></label>
-          <label class="quiz-type"><input checked="" name="quizType" type="checkbox" value="strokeName"/><span><strong>認識筆畫</strong><small>寫出圖中筆畫名</small></span></label>
-          <label class="quiz-type"><input name="quizType" type="checkbox" value="name"/><span><strong>筆畫名稱</strong><small>第幾畫叫甚麼？</small></span></label>
-          <label class="quiz-type"><input name="quizType" type="checkbox" value="order"/><span><strong>第幾畫</strong><small>指定筆畫排第幾？</small></span></label>
-          <label class="quiz-type"><input name="quizType" type="checkbox" value="total"/><span><strong>總畫數</strong><small>整個漢字共有幾畫？</small></span></label>
-          <label class="quiz-type"><input name="quizType" type="checkbox" value="count"/><span><strong>筆畫數量</strong><small>指定筆畫出現幾次？</small></span></label>
-          <label class="quiz-type"><input name="quizType" type="checkbox" value="red"/><span><strong>紅色辨認</strong><small>辨認紅筆筆畫名</small></span></label>
+        <div class="ui-card">
+          <div class="ui-card-head">出題設定</div>
+          <div class="card-fields-2">
+            <div><label class="label" for="quizSource">出題素材</label><select id="quizSource"><option value="content">字帖內的筆畫及生字</option><option selected="" value="examples">目前筆畫的推薦例字</option><option value="stroke">只使用目前選擇的筆畫</option></select></div>
+            <div><label class="label" for="quizQuantity">生成題數</label><input id="quizQuantity" max="20" min="1" type="number" value="4"/></div>
+            <div><label class="label" for="quizPlacement">加入位置</label><select id="quizPlacement"><option value="end">字帖末尾</option><option value="start">字帖開頭</option></select></div>
+            <div><label class="label" for="quizDefaultColumn">題目欄位</label><select id="quizDefaultColumn"><option value="0">自動分配</option><option value="1">左欄／第1欄</option><option value="2">右欄／第2欄</option><option value="3">第3欄</option></select></div>
+          </div>
+          <button class="primary" id="generateQuiz" style="margin-top:2px">＋ 生成題目並加入字帖</button>
+          <p class="hint" id="quizStatus" role="status" style="margin:0">依現有參考筆畫資料出題；正式使用前請按校本教材核對。</p>
         </div>
-        <div class="row-2">
-          <div><label class="label" for="quizPlacement">加入位置</label><select id="quizPlacement"><option value="end">字帖末尾</option><option value="start">字帖開頭</option></select></div>
-          <div><label class="label" for="quizDefaultColumn">題目欄位</label><select id="quizDefaultColumn"><option value="0">自動分配</option><option value="1">左欄／第1欄</option><option value="2">右欄／第2欄</option><option value="3">第3欄</option></select></div>
-        </div>
-        <button class="primary full" id="generateQuiz">＋ 生成所選題目並加入字帖</button>
-        <p class="hint" id="quizStatus" role="status" style="margin-top:6px">依現有參考筆畫資料出題；正式使用前請按校本教材核對。</p>
-        <details class="manual-question" style="margin-top:8px"><summary>＋ 自訂填空題（教師自行輸入）</summary>
-          <label class="label" for="manualQuestion">題目（可用 {空格} 指定答案位置）</label>
-          <textarea id="manualQuestion" maxlength="180" placeholder="例如：「友」字第幾畫是橫撇？第（{空格}）畫。" rows="2"></textarea>
-          <label class="label" for="manualAnswer">教師答案</label><input id="manualAnswer" maxlength="50" placeholder="例如：3"/>
-          <button class="secondary full" id="addManualQuiz">加入自訂題目</button>
-        </details>
-      </section>
+      </div>
     </div>
 
     <div class="ribbon-pane" data-pane="layout" hidden="">
       <section class="panel" id="paperPanel">
-        <div>
-          <label class="label" for="titlePreset">標題模式</label><select id="titlePreset"><option value="auto">自動標題（按內容）</option><option value="custom">自訂標題</option><option value="none">不顯示標題</option><option value="基本筆畫練習">基本筆畫練習</option><option value="生字書寫練習">生字書寫練習</option><option value="詞語書寫練習">詞語書寫練習</option><option value="筆畫辨認練習">筆畫辨認練習</option></select><label class="label" for="sheetTitle">自訂標題</label>
-          <input id="sheetTitle" maxlength="40" placeholder="字帖標題" type="text" value="橫、直基本筆畫練習"/>
-          <label class="label" for="paperOrientation">紙張方向</label>
-          <select id="paperOrientation"><option value="portrait">A4 直向</option><option value="landscape">A4 橫向</option></select>
-          <label class="label" for="strokeStyle">獨立筆畫字形風格</label>
-          <select id="strokeStyle"><option value="kai">硬筆楷書（幼兒手寫推薦）</option><option value="serif">Unicode 參考明體</option></select>
+        <div class="ui-card">
+          <div class="ui-card-head">標題與紙張</div>
+          <div class="card-fields-2">
+            <div><label class="label" for="titlePreset">標題模式</label><select id="titlePreset"><option value="auto">自動標題（按內容）</option><option value="custom">自訂標題</option><option value="none">不顯示標題</option><option value="基本筆畫練習">基本筆畫練習</option><option value="生字書寫練習">生字書寫練習</option><option value="詞語書寫練習">詞語書寫練習</option><option value="筆畫辨認練習">筆畫辨認練習</option></select></div>
+            <div><label class="label" for="sheetTitle">自訂標題</label><input id="sheetTitle" maxlength="40" placeholder="字帖標題" type="text" value="橫、直基本筆畫練習"/></div>
+            <div><label class="label" for="paperOrientation">紙張方向</label><select id="paperOrientation"><option value="portrait">A4 直向</option><option value="landscape">A4 橫向</option></select></div>
+            <div><label class="label" for="strokeStyle">筆畫字形風格</label><select id="strokeStyle"><option value="kai">硬筆楷書（推薦）</option><option value="serif">Unicode 參考明體</option></select></div>
+          </div>
         </div>
-        <div class="layout-tiles" id="layoutTiles">
-          <label class="layout-tile"><input name="layoutCols" type="radio" value="auto"/><span class="tile-picture tile-auto">▥</span><b>智能</b><small>自動建議</small></label>
-          <label class="layout-tile"><input name="layoutCols" type="radio" value="1"/><span class="tile-picture">▯</span><b>單欄</b><small>大字格</small></label>
-          <label class="layout-tile"><input checked="" name="layoutCols" type="radio" value="2"/><span class="tile-picture">▯▯</span><b>左右雙欄</b><small>幼兒推薦</small></label>
-          <label class="layout-tile"><input name="layoutCols" type="radio" value="3"/><span class="tile-picture">▯▯▯</span><b>三欄</b><small>複習使用</small></label>
+        <div class="ui-card">
+          <div class="ui-card-head">版面分欄</div>
+          <div class="layout-tiles" id="layoutTiles">
+            <label class="layout-tile"><input name="layoutCols" type="radio" value="auto"/><span class="tile-picture tile-auto">▥</span><b>智能</b><small>自動建議</small></label>
+            <label class="layout-tile"><input name="layoutCols" type="radio" value="1"/><span class="tile-picture">▯</span><b>單欄</b><small>大字格</small></label>
+            <label class="layout-tile"><input checked="" name="layoutCols" type="radio" value="2"/><span class="tile-picture">▯▯</span><b>左右雙欄</b><small>幼兒推薦</small></label>
+            <label class="layout-tile"><input name="layoutCols" type="radio" value="3"/><span class="tile-picture">▯▯▯</span><b>三欄</b><small>複習使用</small></label>
+          </div>
         </div>
         <div class="column-quick">
-          <div class="label" style="margin-top:0">左右分欄 · 快速指定內容</div>
-          <div class="row-2">
+          <div class="ui-card-head">左右分欄快速指定</div>
+          <div class="card-fields-2">
             <div><label class="label" for="leftItem">左欄練習</label><select id="leftItem"></select></div>
             <div><label class="label" for="rightItem">右欄練習</label><select id="rightItem"></select></div>
           </div>
-          <button class="secondary full" id="applyPair">套用左、右欄配置</button>
+          <button class="secondary" id="applyPair" style="margin-top:auto">套用左、右欄配置</button>
         </div>
-        <details class="advanced-panel"><summary>進階排版：每行格數／留白／口訣與起筆點</summary>
-          <div class="row-3">
+        <details class="advanced-panel"><summary>進階排版：每行格數、留白、口訣與起筆點</summary>
+          <div class="row-3" style="margin-top:8px">
             <div><label class="label" for="columns">每欄每行字格數</label><select id="columns"><option value="auto">自動計算（推薦）</option><option value="2">2 格</option><option value="3">3 格</option><option value="4">4 格</option><option value="5">5 格</option><option value="6">6 格</option><option value="7">7 格</option><option value="8">8 格</option><option value="9">9 格</option><option value="10">10 格</option></select></div>
             <div><label class="label" for="spacing">區塊間距</label><select id="spacing"><option value="compact">緊湊</option><option value="normal">標準</option><option value="comfortable">寬鬆</option></select></div>
             <div><label class="label" for="naming">筆畫名稱</label><select id="naming"><option value="hk">香港名稱（橫、直、提）</option><option value="generic">通用名稱（橫、豎、提）</option></select></div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
-            <label class="tick"><input checked="" id="firstBlankDot" type="checkbox"/>首個空白格保留起筆定位點</label>
-            <label class="tick"><input id="fillPractice" type="checkbox"/>自動補足剩餘空間空白格</label>
-            <label class="tick"><input checked="" id="showMeta" type="checkbox"/>顯示班級、姓名及日期</label>
-            <label class="tick"><input checked="" id="showDescription" type="checkbox"/>顯示筆畫標題與幼兒口訣</label>
+          <div style="display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:8px;padding-bottom:4px;align-items:center">
+            <label class="tick" style="margin:0"><input checked="" id="firstBlankDot" type="checkbox"/>首個空白格保留起筆定位點</label>
+            <label class="tick" style="margin:0"><input id="fillPractice" type="checkbox"/>自動補足剩餘空間空白格</label>
+            <label class="tick" style="margin:0"><input checked="" id="showMeta" type="checkbox"/>顯示班級、姓名及日期</label>
+            <label class="tick" style="margin:0"><input checked="" id="showDescription" type="checkbox"/>顯示筆畫標題與幼兒口訣</label>
+            <label class="hint" style="display:inline-flex;align-items:center;gap:6px;margin-left:auto">預覽縮放 <select id="zoom" aria-label="詳細縮放比例" style="width:auto;min-height:30px;padding:3px 7px;font-size:12px"><option value="page">整頁</option><option value="fit" selected="">適合寬度</option><option value="0.85">85%</option><option value="1">100%</option><option value="1.25">125%</option></select></label>
+            <button hidden="" id="fitView" type="button">適合頁面寬度</button>
           </div>
         </details>
-        <div class="hint" id="columnWarning" role="status" style="grid-column:1/-1"></div>
+        <div class="hint" id="columnWarning" role="status" style="grid-column:1/-1;margin:0"></div>
       </section>
-    </div>
-
-    <div class="ribbon-pane" data-pane="view" hidden="">
-      <label class="tick"><input checked="" id="followPreview" type="checkbox"/>跟隨左側選中的筆畫／生字</label>
-      <select id="zoom" style="width:auto;min-height:36px;padding:5px 8px"><option value="page">適合整頁</option><option value="fit">適合寬度</option><option value="0.85">85%</option><option value="1">100%</option><option value="1.25">125%</option></select>
-      <button class="secondary" id="fitView">適合頁面寬度</button>
-      <span class="hint">點選字帖任一區塊即可編輯；建議列印時使用「瀏覽器列印 → 另存 PDF」可獲最銳利向量字形。</span>
     </div>
 
     <div class="ribbon-pane" data-pane="file" hidden="">
-      <section class="panel">
-        <div class="row-2"><button class="secondary" id="exportJson">匯出編輯專案 (JSON)</button><button class="secondary" id="importJson">匯入編輯專案 (相容 V5)</button></div>
+      <div class="ui-card" style="width:100%">
+        <div class="ui-card-head"><span>專案與本機資料</span><span style="font-weight:500">平時自動儲存於瀏覽器，不上傳學生資料</span></div>
+        <div class="file-grid">
+          <button class="secondary" id="exportJson">匯出專案檔 (JSON)</button>
+          <button class="secondary" id="importJson">匯入專案檔 (相容 V5)</button>
+          <button class="secondary" id="resetDemo">還原幼兒示範字帖</button>
+          <button class="danger" id="deleteLocal">刪除本機資料</button>
+        </div>
         <input accept=".json,application/json" hidden="" id="jsonFile" type="file"/>
-        <div class="row-2" style="margin-top:8px"><button class="secondary" id="resetDemo">還原幼兒示範字帖</button><button class="danger" id="deleteLocal">刪除本機資料</button></div>
-        <p class="hint" style="margin-top:8px">平時自動儲存於此瀏覽器，不會上傳任何學生資料。</p>
-      </section>
+      </div>
     </div>
   </div>
 </div>
@@ -514,12 +865,12 @@ header{min-height:52px;padding:6px 16px;gap:6px}.brand-icon{width:34px;height:34
 
 <div class="main mobile-edit" id="main">
   <aside aria-label="教師編輯設定">
-    <section class="panel" style="margin:0;padding:0;border:0">
-      <div class="section-head"><div class="section-title">字帖內容</div><span class="hint" id="itemCount">0 項</span></div>
-      <div class="hint">修改序號排序；點 ▶ 教學，點欄位切換分欄。</div>
+    <section class="panel" style="margin:0;padding:0;border:0;display:flex;flex-direction:column;flex:1">
+      <div class="section-head"><div class="section-title">字帖內容</div><span id="itemCount">0 項</span></div>
+      <div class="aside-hint">可拖曳或改數字排序；點 ▶ 播動畫，點欄位切換左右欄。</div>
       <div class="list" id="itemList"></div>
       <div class="list-edit hidden" id="itemEdit"></div>
-      <div class="btnrow" style="margin-top:10px">
+      <div class="aside-footer">
         <button class="small" hidden="" id="undoBtn">↶ 撤銷</button>
         <button class="small" hidden="" id="redoBtn">↷ 重做</button>
         <button class="small" id="clearCurrent">清空當前字帖</button>
@@ -530,10 +881,21 @@ header{min-height:52px;padding:6px 16px;gap:6px}.brand-icon{width:34px;height:34
   <main class="workspace" id="workspace">
     <div class="preview-head">
       <div>
-        <div class="preview-label">A4 練習紙 <span class="muted" id="paperCount" style="font-size:12px;font-weight:500"></span></div>
+        <div class="preview-label">A4 練習紙 <span class="muted" id="paperCount" style="font-size:12px;font-weight:600"></span></div>
         <div class="preview-sub" id="previewStatus"></div>
       </div>
-      <div class="page-switch"><button class="small" id="fitPageQuick">整頁</button><button class="small" id="fitWidthQuick">寬度</button><button aria-label="上一頁" class="small" id="prevPage">‹</button><b id="pageNumber">1 / 1</b><button aria-label="下一頁" class="small" id="nextPage">›</button></div>
+      <div class="page-switch">
+        <label class="tick preview-follow" title="點選左側項目時自動捲動至對應頁面"><input checked="" id="followPreview" type="checkbox"/>跟隨</label>
+        <div class="seg-group" aria-label="縮放比例">
+          <button class="small" id="fitPageQuick">整頁</button>
+          <button class="small is-active" id="fitWidthQuick">寬度</button>
+        </div>
+        <div class="pager-group">
+          <button aria-label="上一頁" class="small" id="prevPage">‹</button>
+          <b id="pageNumber">1 / 1</b>
+          <button aria-label="下一頁" class="small" id="nextPage">›</button>
+        </div>
+      </div>
       <span class="data-status" id="dataStatus" role="status"></span>
     </div>
     <div aria-label="A4練習紙預覽" class="page-stage" id="pageStage"></div>
@@ -1050,7 +1412,7 @@ function drawItemList(){
    const hasRed=row.type==='char'&&row.target?(INDEX[row.value]?.[row.target]?.length>0):true;
    const secondary=row.type==='char'?(row.target?`紅筆：${label(row.target)}${hasRed?' ✓':' (待核對)'}`:'純生字練習'):row.type==='quiz'?`${({choice:'圈選題',strokeName:'認識筆畫',name:'筆畫名稱',order:'第幾畫',total:'總畫數',count:'筆畫數',red:'紅筆辨認',manual:'自訂'}[row.kind]||'填空題')}`:row.type==='stroke'?'一筆一畫練習':'詞語／詞句';
    const canPlay=row.type==='stroke'||row.type==='char'||row.type==='phrase';
-   return `<div class="list-item" draggable="true" data-content-index="${i}" tabindex="0" aria-label="定位預覽：${esc(pageName(row))}"><input class="order" type="number" min="1" max="${state.content.length}" data-order="${i}" value="${i+1}" aria-label="排序序號"><span class="list-glyph">${glyph}</span><div class="list-main"><b>${esc(pageName(row))}</b><small>${esc(secondary)} <span class="col-pill" data-cycle-col="${i}" title="點擊快速切換左／右欄">${colText}</span></small></div><div class="list-tools">${canPlay?`<button class="icon-btn play-mini" data-item-action="play" data-index="${i}" title="開教學動畫／平板描寫">▶</button>`:''}<button class="icon-btn" data-item-action="up" data-index="${i}" title="上移" ${i===0?'disabled':''}>↑</button><button class="icon-btn" data-item-action="down" data-index="${i}" title="下移" ${i===state.content.length-1?'disabled':''}>↓</button><button class="icon-btn" data-item-action="edit" data-index="${i}" title="編輯">✎</button><button class="icon-btn" data-item-action="delete" data-index="${i}" title="刪除">✕</button></div></div>`;
+   return `<div class="list-item" draggable="true" data-content-index="${i}" tabindex="0" aria-label="定位預覽：${esc(pageName(row))}"><input class="order" type="number" min="1" max="${state.content.length}" data-order="${i}" value="${i+1}" aria-label="排序序號"><span class="list-glyph">${glyph}</span><div class="list-main"><div class="list-main-top"><b>${esc(pageName(row))}</b><span class="col-pill" data-cycle-col="${i}" title="點擊快速切換左／右欄">${colText}</span></div><div class="list-main-bot"><small>${esc(secondary)}</small><div class="list-tools">${canPlay?`<button class="icon-btn play-mini" data-item-action="play" data-index="${i}" title="開教學動畫／平板描寫">▶</button>`:''}<button class="icon-btn" data-item-action="up" data-index="${i}" title="上移" ${i===0?'disabled':''}>↑</button><button class="icon-btn" data-item-action="down" data-index="${i}" title="下移" ${i===state.content.length-1?'disabled':''}>↓</button><button class="icon-btn" data-item-action="edit" data-index="${i}" title="編輯">✎</button><button class="icon-btn" data-item-action="delete" data-index="${i}" title="刪除">✕</button></div></div></div></div>`;
  }).join('')||'<div class="empty">尚無內容。請使用上方「一鍵幼兒課堂模板」、「筆畫聯想字詞」或「筆畫庫」加入練習。</div>';
  if(editedIndex>=state.content.length)editedIndex=-1;drawItemEdit();drawColumnPairOptions();
  $('undoBtn').disabled=$('undoTop').disabled=history.length===0;
@@ -1451,7 +1813,7 @@ function paperPage(page,i,total,overrideMode=null){
  return html;
 }
 
-function resizePages(){const stage=$('pageStage');if(!stage)return;const w=state.paper==='portrait'?793.7:1122.5,h=state.paper==='portrait'?1122.5:793.7;const z=$('zoom').value;const fit=Math.min(1,(stage.clientWidth-26)/w);const pageFit=Math.min(fit,Math.max(320,window.innerHeight-160)/h);const scale=z==='page'?Math.max(.22,pageFit):z==='fit'?Math.max(.22,fit):Number(z);stage.querySelectorAll('.page-frame').forEach(f=>{f.style.width=w*scale+'px';f.style.height=h*scale+'px';f.firstElementChild.style.transform=`scale(${scale})`})}
+function resizePages(){const stage=$('pageStage');if(!stage)return;const w=state.paper==='portrait'?793.7:1122.5,h=state.paper==='portrait'?1122.5:793.7;const z=$('zoom').value;$('fitPageQuick')?.classList.toggle('is-active',z==='page');$('fitWidthQuick')?.classList.toggle('is-active',z==='fit');const fit=Math.min(1,(stage.clientWidth-32)/w);const pageFit=Math.min(fit,Math.max(320,window.innerHeight-160)/h);const scale=z==='page'?Math.max(.22,pageFit):z==='fit'?Math.max(.22,fit):Number(z);stage.querySelectorAll('.page-frame').forEach(f=>{f.style.width=w*scale+'px';f.style.height=h*scale+'px';f.firstElementChild.style.transform=`scale(${scale})`})}
 
 function renderPaper(){
  const stage=$('pageStage'),oldScroll=stage?.scrollTop||0,oldLeft=stage?.scrollLeft||0,workspaceScroll=$('workspace')?.scrollTop||0;
@@ -2387,8 +2749,8 @@ const renderV6=renderPaper;
 renderPaper=function(){renderV6();syncTitleMode();};
 function renderPrintPreview(){const pages=packPages();ppPageNo=Math.min(Math.max(0,ppPageNo),pages.length-1);const stage=$('ppStage');stage.innerHTML=paperPage(pages[ppPageNo],ppPageNo,pages.length,$('ppMode').value);const w=state.paper==='portrait'?793.7:1122.5,h=state.paper==='portrait'?1122.5:793.7;const scale=Math.max(.15,Math.min(1,(stage.clientWidth-22)/w,(window.innerHeight-160)/h));const f=stage.firstElementChild;f.style.width=w*scale+'px';f.style.height=h*scale+'px';f.firstElementChild.style.transform=`scale(${scale})`;$('ppStatus').textContent=`A4 ${state.paper==='portrait'?'直向':'橫向'} · ${ppPageNo+1} / ${pages.length} 頁`;$('ppPrev').disabled=ppPageNo===0;$('ppNext').disabled=ppPageNo===pages.length-1;}
 function wireV7(){
- const ribbonBody=$('ribbonBody');$('toggleRibbon').onclick=()=>{ribbonBody.hidden=!ribbonBody.hidden;$('toggleRibbon').textContent=ribbonBody.hidden?'展開工具列':'收起工具列';$('toggleRibbon').setAttribute('aria-expanded',String(!ribbonBody.hidden));requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
- document.querySelectorAll('[data-tab]').forEach(b=>{const old=b.onclick;b.onclick=()=>{ribbonBody.hidden=false;$('toggleRibbon').textContent='收起工具列';$('toggleRibbon').setAttribute('aria-expanded','true');old()}});
+ const ribbonBody=$('ribbonBody');$('toggleRibbon').onclick=()=>{ribbonBody.hidden=!ribbonBody.hidden;$('toggleRibbon').textContent=ribbonBody.hidden?'展開工具列 ▾':'收起工具列 ▴';$('toggleRibbon').setAttribute('aria-expanded',String(!ribbonBody.hidden));requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
+ document.querySelectorAll('[data-tab]').forEach(b=>{const old=b.onclick;b.onclick=()=>{ribbonBody.hidden=false;$('toggleRibbon').textContent='收起工具列 ▴';$('toggleRibbon').setAttribute('aria-expanded','true');old()}});
  $('fitPageQuick').onclick=()=>{$('zoom').value='page';resizePages()};$('fitWidthQuick').onclick=()=>{$('zoom').value='fit';resizePages()};$('zoom').value='fit';
  $('titlePreset').onchange=()=>{const v=$('titlePreset').value;mutate(()=>{state.titleMode=['auto','none','custom'].includes(v)?v:'custom';if(!['auto','none','custom'].includes(v))state.title=v;else if(v==='custom'&&!state.title)state.title=displayTitle()},{needsAll:true});if(v==='custom')$('sheetTitle').focus()};
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
